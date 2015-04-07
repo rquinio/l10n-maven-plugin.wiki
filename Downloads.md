@@ -8,4 +8,4 @@ Plugin is available on [Maven Central](http://search.maven.org/#search|gav|1|g%3
  </plugin>
 ```
 
-See [Usage](Usage.md) page for plugin goals and detailed configuration.
+See [[Usage]] page for plugin goals and detailed configuration.
