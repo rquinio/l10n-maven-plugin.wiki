@@ -13,3 +13,5 @@ See [[usage]] page for sample configuration, and plugin goals for specific param
 - [[l10n:validate goal]]
 - [[l10n:report goal]]
 - [[l10n:help goal]]
+
+For the list of checks, see the [[validators]].
