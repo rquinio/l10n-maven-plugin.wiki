@@ -1,6 +1,6 @@
-__Description__:  Build a report on validation of a set of properties files. See [an example](http://wiki.l10n-maven-plugin.googlecode.com/git/SampleReport.html).
+__Description__:  Build a report on validation of a set of properties files. See [an example](https://cdn.rawgit.com/wiki/rquinio/l10n-maven-plugin/SampleReport.html).
 
-[<img width="400px" alt='Report sample' src='https://raw.githubusercontent.com/wiki/rquinio/l10n-maven-plugin/ReportSample.png' />](http://wiki.l10n-maven-plugin.googlecode.com/git/SampleReport.html)
+[<img width="400px" alt='Report sample' src='https://raw.githubusercontent.com/wiki/rquinio/l10n-maven-plugin/ReportSample.png' />](https://cdn.rawgit.com/wiki/rquinio/l10n-maven-plugin/SampleReport.html)
 
 __Full name__: `com.googlecode.l10n-maven-plugin:l10n-maven-plugin:1.8:report`
 
