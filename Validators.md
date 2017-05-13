@@ -39,10 +39,14 @@ Translated resources are resource translated in more than 1 language.
 
 ### Trailing whitespace ###
 
+````properties
+example.text.start=Hello
+example.text.end= !
+````
+
 - Description: Resource has a trailing [whitespace](http://docs.oracle.com/javase/6/docs/api/java/lang/Character.html#isWhitespace%28char%29) character, that could indicate some translation concatenation. 
 - Severity: Warn
 - Impact: Syntax errors in some languages (spaces, order of words)
-- Example: `example.text.start=Hello` `example.text.end= !`
 
 ### Spellcheck ###
 
@@ -57,31 +61,48 @@ Parametric resources are resources containing formatting parameters. Supports ja
 
 ### Unescaped single quotes ###
 
+````properties
+example.param=this is {0}'s book
+````
+
 - Description: Single quotes are not escaped by another single quote. Limitation: Single quotes used as escape sequence (ex: '{this text is escaped}') will raise false positive
 - Severity: Error
 - Impact: Single quotes swallowed by MessageFormat, or formatting not applied
-- Example: `example.param=this is {0}'s book`
 
 ### Incoherent parameters ###
 
+````properties
+# bundle_en.properties
+example.param=Hello {0} !
+
+# bundle_fr.properties
+example.param=Bonjour {1} !
+````
+
 - Description: Usage of parameters between languages is incoherent (different number of parameters, or different index used), the order of the parameters being ignored. Limitation: Types are ignored here, {0, date} is considered the same as {0}
 - Severity: Warn
-- Impact: Translation has no meaning
-- Example: bundle\_en.properties: `example.param=Hello {0} !` bundle\_fr.properties: `example.param=Bonjour {1} !`
+- Impact: Translation has no meaning 
 
 ### Escaped single quotes ###
+
+````properties
+example.noparam=this is John''s book
+````
 
 - Description:  Some single quotes are escaped but resource does not contain any formatting parameter. Limitation: if the parametric replacement is not performed by MessageFormat - for instance in javascript-, it is assumed it will follow same behaviour and consume escaped single quotes
 - Severity: Warn
 - Impact: Two single quotes displayed
-- Example: `example.noparam=this is John''s book`
 
 ### Unknown substituted resource ###
+
+````properties
+example.included = Re-used text 
+example.text = ${example.inclued}
+````
 
 - Description: If properties are loaded via a library allowing resource substitution (such as [eProperties](https://eproperties.googlecode.com/svn/docs/1.1.1/manual/syntax.html#substitution), [XProperties](http://www2.sys-con.com/ITSG/virtualcd/Java/archives/0612/mair/index.html) or [Apache commons](http://commons.apache.org/proper/commons-configuration/userguide/howto_basicfeatures.html#Variable_Interpolation)), checks that the substituted resource actually exists
 - Severity: Error
 - Impact: -
-- Example: `example.included = Re-used text example.text = ${example.inclued}`
 
 ## HTML resources ##
 
@@ -89,17 +110,29 @@ Resource key matching _htmlKeys_ plugin property (default: _.text._) | [HTML5 da
 
 ### XHTML validation ###
 
+````properties
+example.html=some <b>important<b> text
+example.html=bed &amp; breakfast
+````
+
 - Description: XHTML validation fails using [XHTM 1.0 transitional](http://www.w3.org/TR/xhtml1/) (default), XHTML 1.0 strict or [XHTML 5](http://www.w3.org/TR/html5/the-xhtml-syntax.html#the-xhtml-syntax) (using [XMLmind schema](http://www.xmlmind.com/xhtml5_resources.shtml)). Note: data-**attributes are ignored during validation**
 - Severity: Error 
 - Impact: Malformed HTML, dependent on browser quirks
-- Example: `example.html=some <b>important<b> text` `example.html=bed &amp; breakfast
 
 ### Incoherent tags ###
+
+````properties
+# bundle_en.properties
+example.text=This is <b>important</b>
+
+# bundle_fr.properties
+example.text=C'est <strong>important</strong>
+````
 
 - Description: HTML tag usage is not coherent between translations of a resource (order is ignored). Limitation: nested tags coherence is not checked
 - Severity: Warn
 - Impact: Incoherent translations
-- Example: bundle\_en.properties: `example.text=This is <b>important</b>` bundle\_fr.properties: `example.text=C'est <strong>important</strong>`
+- Example: 
 
 ## Js resources ##
 
@@ -107,17 +140,23 @@ Resource key matching _jsKeys_ plugin property (default: _.js._). They are also 
 
 ### Newline character ###
 
+````properties
+example.js=Some client side text\n
+````
+
 - Description: Some newline characters (\n, \r) are present. They are interpreted as end of javascript statement by browsers
 - Severity: Error
-- Impact: JavaScript error
-- Example: `example.js=Some client side text\n`
+- Impact: JavaScript error`
 
 ### Unescaped quote ###
 
+````properties
+example.js=click on "Ok"` `var text="<fmt:message key='example.js'/>";
+````
+
 - Description: Quotes are unescaped  (" or ' depending on configuration)
 - Severity: Error
-- Impact: Javascript error
-- Example: `example.js=click on "Ok"` `var text="<fmt:message key='example.js'/>";`
+- Impact: Javascript error`
 
 ## URL resources ##
 
@@ -125,17 +164,23 @@ Resource key matching _urlKeys_ plugin property (default: _.url_.). HTML unescap
 
 ### Pseudo-URL syntax ###
 
+````properties
+example.url=http//www.google.com
+````
+
 - Description: Not a valid (pseudo-)URL pattern. Limitaion: only https(s),ftp and mailto protocol allowed, if any.
 - Severity: Error
 - Impact: Invalid link (Unknown address)
-- Example: `example.url=http//www.google.com`
 
 ### HTML imports ###
+
+````properties
+example.url=http://www.google.com/script.js
+````
 
 - Description: URL is an HTML import and does not support https context (cf [scheme relative URLs](http://stackoverflow.com/questions/3583103/network-path-reference-uri-scheme-relative-urls)).
 - Severity: Error
 - Impact: Mixed content warning
-- Example: `example.url=http://www.google.com/script.js`
 
 ## Plain text resources ##
 
@@ -143,17 +188,23 @@ Resource keys matching _textKeys_ plugin property (default: _.title._)
 
 ### No HTML ###
 
+````properties
+example.alt=alternative text<br/>of an image
+````
+
 - Description: Contains HTML
 - Severity: Error
 - Impact: Tags not interpreted by browser 
-- Example: `example.alt=alternative text<br/>of an image`
 
 ### No URL ###
+
+````properties
+example.alt=Go to http://www.google.com
+```` 
 
 - Description: Contains URL
 - Severity: Error
 - Impact: URLs not clickable
-- Example: `example.alt=Go to http://www.google.com` 
 
 ## Custom resources ##
 
@@ -171,10 +222,13 @@ Resource key not matching any of the previous.
 
 ### Wrong resource type ###
 
+````properties
+example.other=This is <br/> actually HTML
+```` 
+
 - Description: Contains HTML or URL but wasn't checked, so probably some key patterns are wrong in plugin configuration
 - Severity: Warn
 - Impact: -
-- Example: `example.other=This is <br/> actually HTML`
 
 ### Excluded key ###
 
